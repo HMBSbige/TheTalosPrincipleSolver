@@ -1,0 +1,18 @@
+[package]
+name = "talos-solver"
+description = "Tetromino tiling solver for The Talos Principle sigil puzzles"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+divan.workspace = true
+
+[[bench]]
+name = "solve"
+harness = false
+
+[lints]
+workspace = true

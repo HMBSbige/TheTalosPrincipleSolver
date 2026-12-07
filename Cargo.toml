@@ -1,0 +1,52 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+repository = "https://github.com/HMBSbige/TheTalosPrincipleSolver"
+publish = false
+
+[workspace.dependencies]
+talos-solver = { path = "crates/solver" }
+# glow 而非默认的 wgpu：Windows 上 exe 体积约一半，首帧时间约三分之一。
+# 不开 system_fonts：中文字体由 app 直接依赖 egui_system_font_provider 并固定 locale 后安装，见 fonts.rs
+eframe = { version = "0.38", default-features = false, features = [
+    "accesskit",
+    "default_fonts",
+    "glow",
+    "persistence",
+    "wayland",
+    "x11",
+] }
+egui_system_font_provider = "0.38"
+image = { version = "0.25", default-features = false, features = ["ico"] }
+serde = { version = "1", features = ["derive"] }
+winresource = { version = "0.1", default-features = false }
+divan = "0.1"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unreachable_pub = "warn"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# 求解器的穷举对拍和难题测试在 opt-level 0 下要慢一个数量级；溢出检查和 debug_assert 仍然开启
+[profile.dev.package.talos-solver]
+opt-level = 3
