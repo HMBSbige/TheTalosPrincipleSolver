@@ -32,7 +32,7 @@ impl Monitor {
         self.cancelled.load(Relaxed)
     }
 
-    /// 已搜索的节点数。求解途中按 1024 的整数倍增长，求解结束后是精确值。
+    /// 已搜索的节点数。求解途中各搜索线程每 1024 个节点汇报一次，读数会滞后；求解结束后是精确值。
     #[must_use]
     pub fn nodes(&self) -> u64 {
         self.nodes.load(Relaxed)
