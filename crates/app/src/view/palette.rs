@@ -1,7 +1,6 @@
 use eframe::egui::Color32;
 use talos_solver::Piece;
 
-/// 原程序的配色
 pub(crate) const fn color(piece: Piece) -> Color32 {
     match piece {
         Piece::I => Color32::from_rgb(255, 255, 0),  // Yellow

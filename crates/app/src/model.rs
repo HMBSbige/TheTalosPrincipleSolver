@@ -31,7 +31,6 @@ impl Input {
     }
 }
 
-/// 原程序的默认谜题
 impl Default for Input {
     fn default() -> Self {
         Self {
